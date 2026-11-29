@@ -152,10 +152,10 @@ function showFolder(k){
   groups.get(k).sort((a,b)=>a.name.localeCompare(b.name)).forEach((f,i)=>row("🎞️",f.name,size(f.size),()=>play(i)));
 }
 $("up").onclick=showFolders;
-$("pdir").onclick=()=>$("fdir").click();
-$("fdir").onchange=e=>add(e.target.files);
-$("pfiles").onclick=()=>$("ffiles").click();
-$("ffiles").onchange=e=>add(e.target.files);
+$("pdir").onclick=()=>{alert("Folder button works");$("fdir").click()};
+$("fdir").onchange=e=>{alert("Files received: "+e.target.files.length);add(e.target.files)};
+$("pfiles").onclick=()=>{alert("Videos button works");$("ffiles").click()};
+$("ffiles").onchange=e=>{alert("Files received: "+e.target.files.length);add(e.target.files)};
 
 /* ---------- Player ---------- */
 function play(i){
